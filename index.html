@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElderConnect - Community Support for Seniors</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">🏠 ElderConnect</h1>
+            <nav class="nav">
+                <button class="nav-btn active" data-section="dashboard">Home</button>
+                <button class="nav-btn" data-section="help-requests">Get Help</button>
+                <button class="nav-btn" data-section="messages">Messages</button>
+                <button class="nav-btn" data-section="resources">Resources</button>
+                <button class="nav-btn" data-section="emergency">Emergency</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <div class="welcome-card">
+                    <h2>Welcome back, <span id="user-name">Friend</span>!</h2>
+                    <p class="date-time" id="current-date"></p>
+                    
+                    <div class="quick-actions">
+                        <button class="action-btn primary" onclick="showSection('help-requests')">
+                            📞 Request Help
+                        </button>
+                        <button class="action-btn secondary" onclick="dailyCheckIn()">
+                            ✅ Daily Check-in
+                        </button>
+                        <button class="action-btn secondary" onclick="showSection('messages')">
+                            💬 View Messages
+                        </button>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Community Members</h3>
+                        <div class="stat-number" id="member-count">42</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Help Requests Today</h3>
+                        <div class="stat-number" id="help-count">3</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Messages</h3>
+                        <div class="stat-number" id="message-count">7</div>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h3>Recent Community Activity</h3>
+                    <div id="activity-list" class="activity-list">
+                        <div class="activity-item">
+                            <span class="activity-icon">🛒</span>
+                            <span class="activity-text">Margaret requested grocery shopping help</span>
+                            <span class="activity-time">2 hours ago</span>
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-icon">🏥</span>
+                            <span class="activity-text">Dr. Johnson shared new health tips</span>
+                            <span class="activity-time">4 hours ago</span>
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-icon">✅</span>
+                            <span class="activity-text">15 neighbors completed their daily check-in</span>
+                            <span class="activity-time">Today</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Help Requests Section -->
+            <section id="help-requests" class="section">
+                <h2>Community Help Center</h2>
+                
+                <div class="help-actions">
+                    <button class="action-btn primary" onclick="showHelpForm()">
+                        📞 Request Help
+                    </button>
+                    <button class="action-btn secondary" onclick="showAvailableHelp()">
+                        🤝 Offer Help
+                    </button>
+                </div>
+
+                <div id="help-form" class="help-form hidden">
+                    <h3>Request Help from Your Neighbors</h3>
+                    <form id="help-request-form">
+                        <div class="form-group">
+                            <label for="help-type">What kind of help do you need?</label>
+                            <select id="help-type" required>
+                                <option value="">Select help type...</option>
+                                <option value="groceries">Grocery Shopping</option>
+                                <option value="transportation">Transportation/Rides</option>
+                                <option value="medical">Medical Appointment Assistance</option>
+                                <option value="household">Household Tasks</option>
+                                <option value="technology">Technology Help</option>
+                                <option value="companionship">Companionship/Visit</option>
+                                <option value="emergency">Emergency Assistance</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="help-description">Please describe what you need:</label>
+                            <textarea id="help-description" rows="4" placeholder="Please provide details about the help you need..." required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="help-urgency">How urgent is this?</label>
+                            <select id="help-urgency" required>
+                                <option value="low">Not urgent - within a week</option>
+                                <option value="medium">Moderate - within 2-3 days</option>
+                                <option value="high">Urgent - today or tomorrow</option>
+                                <option value="emergency">Emergency - immediate help needed</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="action-btn primary">Submit Request</button>
+                            <button type="button" class="action-btn secondary" onclick="hideHelpForm()">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="help-requests-list">
+                    <h3>Current Help Requests</h3>
+                    <div id="requests-list">
+                        <div class="help-request-card">
+                            <div class="request-header">
+                                <span class="request-type">🛒 Groceries</span>
+                                <span class="request-urgency medium">Moderate</span>
+                            </div>
+                            <p class="request-description">Need someone to pick up groceries from the local market. I have a list ready.</p>
+                            <div class="request-footer">
+                                <span class="request-author">Margaret S.</span>
+                                <button class="action-btn small">Offer Help</button>
+                            </div>
+                        </div>
+                        
+                        <div class="help-request-card">
+                            <div class="request-header">
+                                <span class="request-type">🚗 Transportation</span>
+                                <span class="request-urgency high">Urgent</span>
+                            </div>
+                            <p class="request-description">Need a ride to doctor's appointment tomorrow at 2 PM. Downtown medical center.</p>
+                            <div class="request-footer">
+                                <span class="request-author">Robert K.</span>
+                                <button class="action-btn small">Offer Help</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Messages Section -->
+            <section id="messages" class="section">
+                <h2>Community Messages</h2>
+                
+                <div class="message-actions">
+                    <button class="action-btn primary" onclick="showMessageForm()">
+                        ✉️ Send Message
+                    </button>
+                </div>
+
+                <div id="message-form" class="message-form hidden">
+                    <h3>Send a Message to the Community</h3>
+                    <form id="community-message-form">
+                        <div class="form-group">
+                            <label for="message-subject">Subject:</label>
+                            <input type="text" id="message-subject" placeholder="What's your message about?" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message-content">Message:</label>
+                            <textarea id="message-content" rows="5" placeholder="Share something with your neighbors..." required></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="action-btn primary">Send Message</button>
+                            <button type="button" class="action-btn secondary" onclick="hideMessageForm()">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="messages-list">
+                    <div class="message-card">
+                        <div class="message-header">
+                            <h4>Weekly Neighborhood Walk</h4>
+                            <span class="message-time">2 hours ago</span>
+                        </div>
+                        <p class="message-content">Hello everyone! I'm organizing a group walk every Wednesday morning at 9 AM. Meet at the community center. All fitness levels welcome!</p>
+                        <div class="message-footer">
+                            <span class="message-author">Sarah M.</span>
+                            <button class="action-btn small">Reply</button>
+                        </div>
+                    </div>
+
+                    <div class="message-card">
+                        <div class="message-header">
+                            <h4>Fresh Vegetables Available</h4>
+                            <span class="message-time">1 day ago</span>
+                        </div>
+                        <p class="message-content">My garden has produced more tomatoes and zucchini than I can use. Free to good homes! Contact me if interested.</p>
+                        <div class="message-footer">
+                            <span class="message-author">James P.</span>
+                            <button class="action-btn small">Reply</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Resources Section -->
+            <section id="resources" class="section">
+                <h2>Local Resources & Services</h2>
+                
+                <div class="resources-grid">
+                    <div class="resource-category">
+                        <h3>🏥 Healthcare</h3>
+                        <div class="resource-list">
+                            <div class="resource-item">
+                                <h4>City General Hospital</h4>
+                                <p>📞 (555) 123-4567</p>
+                                <p>📍 123 Main St, Downtown</p>
+                            </div>
+                            <div class="resource-item">
+                                <h4>Senior Health Clinic</h4>
+                                <p>📞 (555) 234-5678</p>
+                                <p>📍 456 Oak Ave, Midtown</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="resource-category">
+                        <h3>🚌 Transportation</h3>
+                        <div class="resource-list">
+                            <div class="resource-item">
+                                <h4>Senior Shuttle Service</h4>
+                                <p>📞 (555) 345-6789</p>
+                                <p>Free rides for seniors 65+</p>
+                            </div>
+                            <div class="resource-item">
+                                <h4>Metro Bus - Route 15</h4>
+                                <p>📞 (555) 456-7890</p>
+                                <p>Stops near community center</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="resource-category">
+                        <h3>🛒 Shopping & Services</h3>
+                        <div class="resource-list">
+                            <div class="resource-item">
+                                <h4>Fresh Market Grocery</h4>
+                                <p>📞 (555) 567-8901</p>
+                                <p>Delivery available for seniors</p>
+                            </div>
+                            <div class="resource-item">
+                                <h4>Community Pharmacy</h4>
+                                <p>📞 (555) 678-9012</p>
+                                <p>Free prescription delivery</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="resource-category">
+                        <h3>📞 Support Services</h3>
+                        <div class="resource-list">
+                            <div class="resource-item">
+                                <h4>Senior Support Hotline</h4>
+                                <p>📞 (555) 789-0123</p>
+                                <p>24/7 emotional support</p>
+                            </div>
+                            <div class="resource-item">
+                                <h4>Meals on Wheels</h4>
+                                <p>📞 (555) 890-1234</p>
+                                <p>Daily meal delivery service</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Emergency Section -->
+            <section id="emergency" class="section">
+                <h2>Emergency Information</h2>
+                
+                <div class="emergency-warning">
+                    <h3>⚠️ In case of immediate emergency, call 911</h3>
+                </div>
+
+                <div class="emergency-contacts">
+                    <h3>Emergency Contacts</h3>
+                    <div class="contact-list">
+                        <div class="contact-item emergency">
+                            <span class="contact-name">🚨 Emergency Services</span>
+                            <span class="contact-number">911</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-name">🏥 Poison Control</span>
+                            <span class="contact-number">(800) 222-1222</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-name">👨‍⚕️ Your Doctor</span>
+                            <span class="contact-number">
+                                <input type="tel" placeholder="Enter your doctor's number" id="doctor-number">
+                                <button class="action-btn small" onclick="saveContact('doctor')">Save</button>
+                            </span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-name">👨‍👩‍👧‍👦 Family Member</span>
+                            <span class="contact-number">
+                                <input type="tel" placeholder="Enter family contact" id="family-number">
+                                <button class="action-btn small" onclick="saveContact('family')">Save</button>
+                            </span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-name">🏠 Trusted Neighbor</span>
+                            <span class="contact-number">
+                                <input type="tel" placeholder="Enter neighbor's number" id="neighbor-number">
+                                <button class="action-btn small" onclick="saveContact('neighbor')">Save</button>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="medical-info">
+                    <h3>Medical Information</h3>
+                    <form id="medical-info-form">
+                        <div class="form-group">
+                            <label for="medical-conditions">Medical Conditions:</label>
+                            <textarea id="medical-conditions" rows="3" placeholder="List any important medical conditions..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="medications">Current Medications:</label>
+                            <textarea id="medications" rows="3" placeholder="List your current medications..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="allergies">Allergies:</label>
+                            <textarea id="allergies" rows="2" placeholder="List any allergies..."></textarea>
+                        </div>
+                        <button type="submit" class="action-btn primary">Save Medical Info</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 ElderConnect - Connecting Communities, Supporting Seniors</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

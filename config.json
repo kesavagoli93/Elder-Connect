@@ -1,0 +1,118 @@
+{
+  "appName": "ElderConnect",
+  "version": "1.0.0",
+  "description": "Community Support Platform for Seniors Living Alone",
+  "features": {
+    "helpRequests": true,
+    "messaging": true,
+    "emergencyContacts": true,
+    "resources": true,
+    "dailyCheckIn": true
+  },
+  "supportedHelpTypes": [
+    {
+      "id": "groceries",
+      "name": "Grocery Shopping",
+      "icon": "🛒",
+      "description": "Help with shopping for food and essentials"
+    },
+    {
+      "id": "transportation",
+      "name": "Transportation/Rides",
+      "icon": "🚗",
+      "description": "Rides to appointments, errands, or social activities"
+    },
+    {
+      "id": "medical",
+      "name": "Medical Assistance",
+      "icon": "🏥",
+      "description": "Help with medical appointments or health-related needs"
+    },
+    {
+      "id": "household",
+      "name": "Household Tasks",
+      "icon": "🏠",
+      "description": "Light household chores and maintenance"
+    },
+    {
+      "id": "technology",
+      "name": "Technology Help",
+      "icon": "💻",
+      "description": "Help with computers, phones, or other devices"
+    },
+    {
+      "id": "companionship",
+      "name": "Companionship",
+      "icon": "👥",
+      "description": "Social visits and friendly conversation"
+    },
+    {
+      "id": "emergency",
+      "name": "Emergency Assistance",
+      "icon": "🚨",
+      "description": "Urgent help needed immediately"
+    }
+  ],
+  "resourceCategories": [
+    {
+      "id": "healthcare",
+      "name": "Healthcare",
+      "icon": "🏥"
+    },
+    {
+      "id": "transportation",
+      "name": "Transportation",
+      "icon": "🚌"
+    },
+    {
+      "id": "shopping",
+      "name": "Shopping & Services",
+      "icon": "🛒"
+    },
+    {
+      "id": "support",
+      "name": "Support Services",
+      "icon": "📞"
+    }
+  ],
+  "urgencyLevels": [
+    {
+      "id": "low",
+      "name": "Not urgent - within a week",
+      "color": "#d4edda"
+    },
+    {
+      "id": "medium",
+      "name": "Moderate - within 2-3 days",
+      "color": "#fff3cd"
+    },
+    {
+      "id": "high",
+      "name": "Urgent - today or tomorrow",
+      "color": "#f8d7da"
+    },
+    {
+      "id": "emergency",
+      "name": "Emergency - immediate help needed",
+      "color": "#ff0000"
+    }
+  ],
+  "emergencyNumbers": [
+    {
+      "name": "Emergency Services",
+      "number": "911",
+      "type": "emergency"
+    },
+    {
+      "name": "Poison Control",
+      "number": "(800) 222-1222",
+      "type": "medical"
+    }
+  ],
+  "settings": {
+    "theme": "light",
+    "fontSize": "large",
+    "notifications": true,
+    "checkInReminder": true
+  }
+}
